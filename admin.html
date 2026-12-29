@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRINIVASA HANDLOOMS — Smart Photo &amp; Price Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f4f4f5; color: #111; padding: 20px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #555; margin-bottom: 18px; line-height: 1.5; }
+    .paste-box { background: #fff; border: 2px dashed #111; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .paste-box h3 { font-size: 15px; margin-bottom: 6px; }
+    .paste-box p { font-size: 12px; color: #555; margin-bottom: 8px; }
+    .paste-box textarea { width: 100%; height: 90px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; margin-bottom: 10px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; position: sticky; top: 10px; background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); z-index: 10; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #fff; padding: 12px; border: 1px solid #e5e5e5; border-radius: 8px; margin-bottom: 16px; }
+    .filter-bar input, .filter-bar select { padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; color: #111; outline: none; }
+    .filter-bar input { flex: 1; min-width: 220px; }
+    .filter-bar input:focus, .filter-bar select:focus { border-color: #111; }
+    .count-badge { font-size: 12px; font-weight: 700; color: #444; background: #f3f4f6; padding: 6px 10px; border-radius: 6px; }
+    button { padding: 10px 16px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-add { background: #111; color: #fff; }
+    .btn-dl { background: #d4ff32; color: #111; }
+    .btn-copy { background: #2563eb; color: #fff; }
+    .btn-clear { background: #e5e7eb; color: #111; padding: 9px 12px; font-size: 12px; }
+    .btn-del { background: #fee2e2; color: #b91c1c; padding: 8px 12px; font-size: 12px; }
+    .btn-del:hover { background: #fecaca; }
+    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 14px; margin-bottom: 12px; display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: start; }
+    .card img { width: 72px; height: 88px; object-fit: cover; border-radius: 6px; background: #eee; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .fields label { display: flex; flex-direction: column; font-size: 11px; font-weight: 700; color: #555; gap: 3px; }
+    .fields input, .fields select { padding: 7px 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; color: #111; }
+    .status { font-size: 13px; font-weight: 700; color: #15803d; margin-left: auto; align-self: center; }
+    .empty-msg { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 28px; text-align: center; color: #666; font-size: 14px; }
+    @media (max-width: 640px) {
+      .card { grid-template-columns: 1fr; }
+      .card img { width: 100%; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>SRINIVASA HANDLOOMS — Smart Photo &amp; Price Manager</h1>
+    <p class="sub">
+      Keep your photos inside the subfolders: <code>images/sarees/</code>, <code>images/dresses/</code>, <code>images/shirting/</code>, <code>images/panting/</code>, <code>images/kids/</code>, <code>images/towels/</code>, <code>images/bedsheets/</code>.
+    </p>
+
+    <div class="paste-box">
+      <h3>⚡ Quick Auto-Add from Image Names (1 per line)</h3>
+      <p>Format: <strong>product name - price - category.jpg</strong> &nbsp;|&nbsp; Example: <code>mangalagiri pattu - 1400 - saree.jpg</code></p>
+      <textarea id="bulkPaste" placeholder="mangalagiri pattu - 1400 - saree.jpg&#10;cotton dress - 850 - dress.jpg&#10;pure cotton white - 650 - shirting.jpg"></textarea>
+      <button class="btn-add" onclick="parseBulk()">+ Auto-Add These Products</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn-add" onclick="addProduct()">+ Add Blank Product</button>
+      <button class="btn-dl" onclick="downloadFile()">⬇ Download products.js</button>
+      <button class="btn-copy" onclick="copyCode()">📋 Copy products.js</button>
+      <span class="status" id="statusMsg"></span>
+    </div>
+
+    <!-- Search & Filter Bar for finding out-of-stock products instantly -->
+    <div class="filter-bar">
+      <input type="text" id="adminSearch" placeholder="🔍 Search product by name, price, or image filename..." oninput="render()" />
+      <select id="adminCategoryFilter" onchange="render()">
+        <option value="ALL">All Categories</option>
+      </select>
+      <button class="btn-clear" onclick="clearFilters()">Clear</button>
+      <span class="count-badge" id="productCountBadge">0 items</span>
+    </div>
+
+    <div id="productList"></div>
+  </div>
+
+  <script src="products.js"></script>
+  <script>
+    let items = JSON.parse(JSON.stringify(PRODUCTS));
+
+    // Populate category filter dropdown
+    const catSelect = document.getElementById("adminCategoryFilter");
+    CATEGORIES.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      catSelect.appendChild(opt);
+    });
+
+    function clearFilters() {
+      document.getElementById("adminSearch").value = "";
+      document.getElementById("adminCategoryFilter").value = "ALL";
+      render();
+    }
+
+    function render() {
+      const list = document.getElementById("productList");
+      const query = document.getElementById("adminSearch").value.trim().toLowerCase();
+      const catFilter = document.getElementById("adminCategoryFilter").value;
+
+      const filtered = items
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => {
+          const matchCat = catFilter === "ALL" || p.category === catFilter;
+          const matchQuery = !query ||
+            (p.name || "").toLowerCase().includes(query) ||
+            String(p.price || "").includes(query) ||
+            (p.image || "").toLowerCase().includes(query) ||
+            (p.category || "").toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+      document.getElementById("productCountBadge").textContent =
+        filtered.length === items.length
+          ? `${items.length} product(s)`
+          : `Showing ${filtered.length} of ${items.length}`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-msg">No matching products found. Try clearing the search or category filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(({ p, idx }) => `
+        <div class="card">
+          <img src="${p.image}" alt="" onerror="this.src='https://via.placeholder.com/72x88?text=No+Img'" />
+          <div class="fields">
+            <label>Product Name
+              <input type="text" value="${(p.name || "").replace(/"/g, '&quot;')}" oninput="items[${idx}].name = this.value" />
+            </label>
+            <label>Price (₹)
+              <input type="number" value="${p.price}" oninput="items[${idx}].price = Number(this.value)" />
+            </label>
+            <label>Main Tab
+              <select onchange="items[${idx}].mainCategory = this.value">
+                ${["Men","Women","Child","Home"].map(m => `<option value="${m}" ${p.mainCategory===m?"selected":""}>${m === "Home" ? "Common Materials (Home)" : m}</option>`).join("")}
+              </select>
+            </label>
+            <label>Category
+              <select onchange="items[${idx}].category = this.value">
+                ${CATEGORIES.map(c => `<option value="${c.name}" ${p.category===c.name?"selected":""}>${c.name}</option>`).join("")}
+              </select>
+            </label>
+            <label style="grid-column: 1 / -1;">Image Path (e.g. images/sarees/mangalagiri pattu - 1400 - saree.jpg)
+              <input type="text" value="${p.image}" oninput="items[${idx}].image = this.value; this.closest('.card').querySelector('img').src = this.value;" />
+            </label>
+          </div>
+          <button class="btn-del" onclick="deleteProduct(${idx})">🗑 Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function parseBulk() {
+      const box = document.getElementById("bulkPaste");
+      const lines = box.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) {
+        alert("Please type or paste at least one image name first (e.g. mangalagiri pattu - 1400 - saree.jpg).");
+        box.focus();
+        return;
+      }
+      let nextId = items.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1;
+      lines.forEach(line => {
+        items.push(parseImageFileToProduct(line, nextId++));
+      });
+      box.value = "";
+      clearFilters();
+      showStatus(`Added ${lines.length} product(s) automatically!`);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function addProduct() {
+      const maxId = items.reduce((m, i) => Math.max(m, i.id || 0), 0);
+      items.push({
+        id: maxId + 1,
+        name: "NEW PRODUCT",
+        price: 999,
+        mainCategory: "Women",
+        category: "Sarees",
+        image: "images/sarees/your-photo.jpg",
+        colors: ["#111111"]
+      });
+      clearFilters();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function deleteProduct(idx) {
+      if (confirm(`Delete "${items[idx].name}"?`)) {
+        items.splice(idx, 1);
+        render();
+        showStatus("Product deleted. Click Download/Copy products.js to save!");
+      }
+    }
+
+    function generateProductsJS() {
+      return `const STORE_CONFIG = ${JSON.stringify(STORE_CONFIG, null, 2)};\n\n` +
+             `const MAIN_CATEGORIES = ${JSON.stringify(MAIN_CATEGORIES, null, 2)};\n\n` +
+             `const CATEGORIES = ${JSON.stringify(CATEGORIES, null, 2)};\n\n` +
+             `const PRODUCTS = ${JSON.stringify(items, null, 2)};\n\n` +
+             `const AUTO_IMAGE_FILES = [];\n` +
+             mapCategoryAlias.toString() + "\n\n" +
+             parseImageFileToProduct.toString() + "\n";
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      setTimeout(() => el.textContent = "", 4000);
+    }
+
+    function downloadFile() {
+      const blob = new Blob([generateProductsJS()], { type: "text/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "products.js";
+      a.click();
+      showStatus("Downloaded products.js! Upload it to GitHub.");
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(generateProductsJS()).then(() => {
+        showStatus("Copied! Paste into products.js on GitHub.");
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
