@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>URBANX — Built Different. Made to Stand Out.</title>
+  <title>SRINIVASA HANDLOOMS — Built Different. Made to Stand Out.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -15,14 +15,14 @@
   <div class="announcement-bar">
     <div class="container announcement-inner">
       <div class="announcement-left">
-        <span>🚚 FREE SHIPPING ON ORDERS OVER $100</span>
+        <span>🚚 FREE SHIPPING ON ORDERS OVER ₹2999</span>
       </div>
       <div class="announcement-center">
-        <span>🔥 10% OFF YOUR FIRST ORDER | CODE: <strong>STREET10</strong></span>
+        <span>🔥 Extra 10% OFF YOUR FIRST ORDER | CODE: <strong>WELCOME10</strong></span>
       </div>
       <div class="announcement-right">
         <a href="#footer">HELP & SUPPORT</a>
-        <a href="#footer">TRACK ORDER</a>
+        <a href="#" id="trackOrderTopBtn">TRACK ORDER</a>
       </div>
     </div>
   </div>
@@ -30,22 +30,17 @@
   <!-- Main Header / Navbar -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#" class="logo">URBANX</a>
+      <a href="#" class="logo">SRINIVASA HANDLOOMS</a>
 
       <nav class="nav" id="mainNav">
-        <a href="#" class="nav-link active">HOME</a>
-        <a href="#new-arrivals" class="nav-link">SHOP</a>
-        <a href="#new-arrivals" class="nav-link">NEW ARRIVALS</a>
-        <a href="#categories" class="nav-link">COLLECTIONS</a>
-        <a href="#promos" class="nav-link">SALE</a>
-        <a href="#footer" class="nav-link">ABOUT US</a>
+        <!-- Populated automatically from products.js -->
       </nav>
 
       <div class="header-actions">
         <button class="icon-btn" id="searchToggle" aria-label="Search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
-        <button class="icon-btn" aria-label="Account">
+        <button class="icon-btn" id="accountToggle" aria-label="Account" title="Login / Account">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
         <button class="icon-btn cart-btn" id="cartToggle" aria-label="Cart">
@@ -59,7 +54,7 @@
     <!-- Search Bar Dropdown -->
     <div class="search-bar" id="searchBar">
       <div class="container">
-        <input type="text" id="searchInput" placeholder="Search hoodies, tees, cargo pants, caps..." />
+        <input type="text" id="searchInput" placeholder="Search sarees, dresses, shirting, panting, towels, bedsheets..." />
       </div>
     </div>
   </header>
@@ -73,7 +68,7 @@
         BUILT DIFFERENT.<br />
         MADE TO <span class="accent">STAND OUT.</span>
       </h1>
-      <p class="hero-subtitle">Premium streetwear for those who set their own rules.</p>
+      <p class="hero-subtitle">Quality sarees, dresses, shirting & panting, kids wear, towels & bedsheets.</p>
       <div class="hero-buttons">
         <a href="#new-arrivals" class="btn btn-primary">SHOP NOW</a>
         <a href="#categories" class="btn btn-outline">EXPLORE COLLECTION</a>
@@ -88,14 +83,14 @@
         <div class="trust-icon">🚚</div>
         <div>
           <h4>FREE SHIPPING</h4>
-          <p>On orders over $100</p>
+          <p>On orders over ₹2999</p>
         </div>
       </div>
       <div class="trust-item">
         <div class="trust-icon">🔄</div>
         <div>
           <h4>EASY RETURNS</h4>
-          <p>30-day returns</p>
+          <p>3-day returns</p>
         </div>
       </div>
       <div class="trust-item">
@@ -115,13 +110,12 @@
     </div>
   </section>
 
-  <!-- Shop By Category -->
+  <!-- Shop By Category (7 categories in 1 row + Myntra-style sub-tab) -->
   <section class="section" id="categories">
     <div class="container">
       <h2 class="section-title center">SHOP BY CATEGORY</h2>
-      <div class="category-grid" id="categoryGrid">
-        <!-- Populated automatically from products.js -->
-      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+      <div class="subtab-panel" id="subtabPanel"></div>
     </div>
   </section>
 
@@ -130,38 +124,30 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">NEW ARRIVALS</h2>
-        <div class="section-controls">
-          <button class="filter-chip active" data-category="ALL">ALL</button>
-          <button class="filter-chip" data-category="Hoodies">HOODIES</button>
-          <button class="filter-chip" data-category="T-Shirts">T-SHIRTS</button>
-          <button class="filter-chip" data-category="Pants">PANTS</button>
-          <button class="filter-chip" data-category="Accessories">ACCESSORIES</button>
-        </div>
+        <div class="section-controls"></div>
       </div>
-      <div class="product-grid" id="productGrid">
-        <!-- Populated automatically from products.js -->
-      </div>
+      <div class="product-grid" id="productGrid"></div>
     </div>
   </section>
 
   <!-- Split Promo Banners -->
   <section class="section promo-section" id="promos">
     <div class="container promo-grid">
-      <div class="promo-card promo-dark" style="background-image: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=80');">
+      <div class="promo-card promo-dark" style="background-image: url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80');">
         <div class="promo-overlay dark"></div>
         <div class="promo-content">
-          <span class="promo-eyebrow">JOIN THE MOVEMENT</span>
-          <h3>BE PART OF<br />SOMETHING REAL.</h3>
+          <span class="promo-eyebrow">HANDLOOM HERITAGE</span>
+          <h3>TIMELESS<br />TRADITION.</h3>
           <a href="#new-arrivals" class="btn btn-primary btn-sm">SHOP NOW</a>
         </div>
       </div>
 
-      <div class="promo-card promo-light" style="background-image: url('https://images.unsplash.com/photo-1578932750294-f5075e85f44a?auto=format&fit=crop&w=900&q=80');">
+      <div class="promo-card promo-light" style="background-image: url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80');">
         <div class="promo-overlay light"></div>
         <div class="promo-content">
-          <span class="promo-eyebrow dark-text">LIMITED DROP</span>
-          <h3 class="dark-text">EXCLUSIVE STYLES.<br />LIMITED QUANTITIES.</h3>
-          <a href="#new-arrivals" class="btn btn-dark-outline btn-sm">EXPLORE NOW</a>
+          <span class="promo-eyebrow dark-text">HOME ESSENTIALS</span>
+          <h3 class="dark-text">SOFT TOWELS &<br />BEDSHEETS.</h3>
+          <a href="#categories" class="btn btn-dark-outline btn-sm">EXPLORE NOW</a>
         </div>
       </div>
     </div>
@@ -188,24 +174,29 @@
   <footer class="footer" id="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="#" class="logo footer-logo">URBANX</a>
-        <p>Streetwear made for the bold.<br />Designed to break the norm.<br />Worn worldwide.</p>
+        <a href="#" class="logo footer-logo">SRINIVASA HANDLOOMS</a>
+        <p>Quality sarees, dresses, shirting & panting,<br />kids wear, towels, and bedsheets.<br />Delivered to your doorstep.</p>
         <div class="socials">
           <a href="#">IG</a>
-          <a href="#">TT</a>
+          <a href="#">FB</a>
           <a href="#">YT</a>
-          <a href="#">X</a>
+          <a href="https://wa.me/918885444652?text=Hi%20Srinivasa%20Handlooms%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (8885444652)" style="background:#25D366;border-color:#25D366;color:#fff;display:inline-flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm5.79 14.01c-.24.67-1.42 1.29-1.95 1.37-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.69-.17 1.36z"/>
+            </svg>
+            WhatsApp
+          </a>
         </div>
       </div>
 
       <div class="footer-col">
         <h4>SHOP</h4>
-        <a href="#new-arrivals">All Products</a>
-        <a href="#new-arrivals">Hoodies</a>
-        <a href="#new-arrivals">T-Shirts</a>
-        <a href="#new-arrivals">Pants</a>
-        <a href="#new-arrivals">Jackets</a>
-        <a href="#new-arrivals">Accessories</a>
+        <a href="#categories">Sarees</a>
+        <a href="#categories">Dresses</a>
+        <a href="#categories">Shirting</a>
+        <a href="#categories">Panting</a>
+        <a href="#categories">Kids Wear</a>
+        <a href="#categories">Towels & Bedsheets</a>
       </div>
 
       <div class="footer-col">
@@ -214,7 +205,7 @@
         <a href="#">Shipping & Delivery</a>
         <a href="#">Returns & Exchanges</a>
         <a href="#">Size Guide</a>
-        <a href="#">Track Order</a>
+        <a href="#" id="trackOrderFooterBtn">Track Order</a>
         <a href="#">FAQ</a>
       </div>
 
@@ -222,21 +213,20 @@
         <h4>COMPANY</h4>
         <a href="#">About Us</a>
         <a href="#">Our Story</a>
-        <a href="#">Sustainability</a>
-        <a href="#">Careers</a>
         <a href="#">Wholesale</a>
+        <a href="#">Store Locator</a>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>© 2026 URBANX. All rights reserved.</p>
+        <p>© 2026 SRINIVASA HANDLOOMS. All rights reserved.</p>
         <div class="payments">
-          <span>🌐 EN / USD</span>
+          <span>🌐 EN / INR</span>
+          <span class="pay-badge">UPI</span>
           <span class="pay-badge">VISA</span>
           <span class="pay-badge">MC</span>
-          <span class="pay-badge">PayPal</span>
-          <span class="pay-badge">Apple Pay</span>
+          <span class="pay-badge">COD</span>
         </div>
       </div>
     </div>
@@ -255,11 +245,214 @@
     <div class="cart-footer">
       <div class="cart-subtotal">
         <span>SUBTOTAL</span>
-        <strong id="cartSubtotal">$0.00</strong>
+        <strong id="cartSubtotal">₹0.00</strong>
       </div>
-      <button class="btn btn-primary btn-block" onclick="alert('Checkout demo complete!')">CHECKOUT</button>
+      <button class="btn btn-primary btn-block" id="openCheckoutBtn">CHECKOUT</button>
     </div>
   </aside>
+
+  <!-- Login / Create Account Modal (Classic Style) -->
+  <div class="auth-backdrop" id="authBackdrop"></div>
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="closeAuth" aria-label="Close">✕</button>
+
+    <div id="authMainView">
+      <div class="auth-header">
+        <h2 id="authTitle">Welcome</h2>
+        <p id="authSubtitle">Login to your Srinivasa Handlooms</p>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <div class="auth-input-group" id="nameFieldGroup" style="display:none;">
+          <span class="auth-icon">👤</span>
+          <input type="text" id="authName" placeholder="Full Name" />
+        </div>
+
+        <div class="auth-input-group">
+          <span class="auth-icon">✉️</span>
+          <input type="text" id="authEmail" placeholder="Username or Email" required />
+        </div>
+
+        <div class="auth-input-group">
+          <span class="auth-icon">🔒</span>
+          <input type="password" id="authPassword" placeholder="Password" required />
+          <button type="button" class="toggle-pw" id="togglePassword" title="Show/Hide Password">👁️</button>
+        </div>
+
+        <div class="auth-forgot-row" id="forgotRow">
+          <a href="#" id="forgotPwLink">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="auth-submit-btn" id="authSubmitBtn">→ Login Now</button>
+      </form>
+
+      <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+
+      <div class="auth-social-row">
+        <button type="button" class="auth-social-btn" id="openGoogleLogin">
+          <span class="google-g">G</span> Google
+        </button>
+        <button type="button" class="auth-social-btn" id="openPhoneLogin">
+          <span>📞</span> Phone
+        </button>
+      </div>
+
+      <p class="auth-switch-text">
+        <span id="authSwitchPrompt">Don't have an account?</span>
+        <a href="#" id="authSwitchLink">Sign Up</a>
+      </p>
+    </div>
+
+    <div id="authGoogleView" style="display:none;">
+      <div class="auth-header">
+        <h2>Google Sign In</h2>
+        <p>Enter your Google account and password</p>
+      </div>
+      <form id="googleLoginForm" class="auth-form">
+        <div class="auth-input-group">
+          <span class="auth-icon">G</span>
+          <input type="email" id="googleEmail" placeholder="Google Email (e.g. name@gmail.com)" required />
+        </div>
+        <div class="auth-input-group">
+          <span class="auth-icon">🔒</span>
+          <input type="password" id="googlePassword" placeholder="Enter Password" required />
+        </div>
+        <button type="submit" class="auth-submit-btn">→ Continue with Google</button>
+      </form>
+      <p class="auth-switch-text"><a href="#" class="backToMainAuth">← Back to Login</a></p>
+    </div>
+
+    <div id="authPhoneView" style="display:none;">
+      <div class="auth-header">
+        <h2>Phone Login</h2>
+        <p>Login or register using your mobile number</p>
+      </div>
+      <form id="phoneLoginForm" class="auth-form">
+        <div class="auth-input-group">
+          <span class="auth-icon">🇮🇳</span>
+          <input type="tel" id="phoneNumber" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" maxlength="10" required />
+        </div>
+        <div class="auth-input-group">
+          <span class="auth-icon">👤</span>
+          <input type="text" id="phoneName" placeholder="Your Name (optional)" />
+        </div>
+        <button type="submit" class="auth-submit-btn">→ Continue with Phone</button>
+      </form>
+      <p class="auth-switch-text"><a href="#" class="backToMainAuth">← Back to Login</a></p>
+    </div>
+
+    <div id="authProfileView" style="display:none;">
+      <div class="auth-header">
+        <h2>My Account</h2>
+        <p id="loggedInMethod">Signed in</p>
+      </div>
+      <div class="profile-box">
+        <p><strong>Name:</strong> <span id="profileName">-</span></p>
+        <p><strong>Account:</strong> <span id="profileAccount">-</span></p>
+      </div>
+      <button type="button" class="auth-submit-btn logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="auth-message" id="authMessage"></div>
+
+    <div class="auth-trust-strip">
+      <div>⚡<span>Fast Checkout</span></div>
+      <div>🛡️<span>Secure Login</span></div>
+      <div>🔄<span>3-Day Returns</span></div>
+      <div>🎧<span>24/7 Support</span></div>
+    </div>
+  </div>
+
+  <!-- Full Checkout & Price Details Modal -->
+  <div class="checkout-backdrop" id="checkoutBackdrop"></div>
+  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button class="checkout-close" id="closeCheckout" aria-label="Close">✕</button>
+
+    <div class="checkout-header">
+      <h2 id="checkoutTitle">CHECKOUT &amp; ORDER SUMMARY</h2>
+      <p>Review your items, apply a coupon (optional), and complete your order</p>
+    </div>
+
+    <div class="checkout-body">
+      <!-- Left: Customer Details -->
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Delivery Details</h3>
+        <input type="text" id="custName" placeholder="Full Name" required />
+        <input type="tel" id="custPhone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" maxlength="10" required />
+        <textarea id="custAddress" rows="3" placeholder="House No, Street, Village/City, Pincode" required></textarea>
+
+        <h3>Payment Method</h3>
+        <div class="payment-options">
+          <label><input type="radio" name="payMethod" value="COD" checked /> Cash on Delivery (COD)</label>
+          <label><input type="radio" name="payMethod" value="UPI" /> UPI (PhonePe / GPay / Paytm)</label>
+          <label><input type="radio" name="payMethod" value="CARD" /> Debit / Credit Card</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block checkout-place-btn" id="placeOrderBtn">
+          PLACE ORDER
+        </button>
+      </form>
+
+      <!-- Right: Price Breakdown & Coupon -->
+      <div class="checkout-summary">
+        <h3>Order Items</h3>
+        <div class="checkout-items-list" id="checkoutItemsList"></div>
+
+        <!-- Optional Coupon Section -->
+        <div class="coupon-box">
+          <label for="couponInput"><strong>Have a Coupon? (Optional)</strong></label>
+          <div class="coupon-row">
+            <input type="text" id="couponInput" placeholder="Enter code (e.g. WELCOME10)" />
+            <button type="button" id="applyCouponBtn">APPLY</button>
+            <button type="button" id="removeCouponBtn" style="display:none;">REMOVE</button>
+          </div>
+          <small class="coupon-hint">Available: <strong>WELCOME10</strong> (10% off) • <strong>SAVE200</strong> (₹200 off orders ≥ ₹1500)</small>
+          <div class="coupon-msg" id="couponMsg"></div>
+        </div>
+
+        <!-- Full Price Calculation -->
+        <div class="price-breakdown">
+          <div class="price-row">
+            <span>Subtotal</span>
+            <span id="coSubtotal">₹0.00</span>
+          </div>
+          <div class="price-row discount-row" id="coDiscountRow" style="display:none;">
+            <span>Coupon Discount (<span id="coCouponName"></span>)</span>
+            <span id="coDiscount">-₹0.00</span>
+          </div>
+          <div class="price-row">
+            <span>Shipping <small id="coShippingNote">(Free over ₹2999)</small></span>
+            <span id="coShipping">₹0.00</span>
+          </div>
+          <div class="price-row total-row">
+            <span>TOTAL PAYABLE</span>
+            <span id="coTotal">₹0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Track Order Modal -->
+  <div class="track-backdrop" id="trackBackdrop"></div>
+  <div class="track-modal" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <button class="track-close" id="closeTrack" aria-label="Close">✕</button>
+
+    <div class="track-header">
+      <h2 id="trackTitle">TRACK YOUR ORDER</h2>
+      <p>Enter your Order ID (e.g. SH123456) to check status and delivery details</p>
+    </div>
+
+    <form id="trackOrderForm" class="track-form">
+      <input type="text" id="trackOrderInput" placeholder="Enter Order ID (e.g. SH482910)" required />
+      <button type="submit" class="btn btn-primary">TRACK</button>
+    </form>
+
+    <div id="trackResult" class="track-result"></div>
+
+    <div class="track-recent" id="trackRecentOrders"></div>
+  </div>
 
   <!-- Load your editable products first, then app logic -->
   <script src="products.js"></script>
