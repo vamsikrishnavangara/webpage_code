@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRINIVASA HANDLOOMS — Easy Product & Price Editor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f4f4f5; color: #111; padding: 20px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #555; margin-bottom: 20px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; position: sticky; top: 10px; background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); z-index: 10; }
+    button { padding: 10px 16px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-add { background: #111; color: #fff; }
+    .btn-dl { background: #d4ff32; color: #111; }
+    .btn-copy { background: #2563eb; color: #fff; }
+    .btn-del { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 12px; }
+    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 14px; margin-bottom: 12px; display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: start; }
+    .card img { width: 72px; height: 88px; object-fit: cover; border-radius: 6px; background: #eee; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .fields label { display: flex; flex-direction: column; font-size: 11px; font-weight: 700; color: #555; gap: 3px; }
+    .fields input, .fields select { padding: 7px 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; color: #111; }
+    .status { font-size: 13px; font-weight: 700; color: #15803d; margin-left: auto; align-self: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>SRINIVASA HANDLOOMS — Easy Editor</h1>
+    <p class="sub">Change prices, names, categories, or image paths below, then click <strong>Download products.js</strong> and upload it to GitHub.</p>
+
+    <div class="toolbar">
+      <button class="btn-add" onclick="addProduct()">+ Add New Product</button>
+      <button class="btn-dl" onclick="downloadFile()">⬇ Download products.js</button>
+      <button class="btn-copy" onclick="copyCode()">📋 Copy products.js</button>
+      <span class="status" id="statusMsg"></span>
+    </div>
+
+    <div id="productList"></div>
+  </div>
+
+  <!-- Loads your current live products.js -->
+  <script src="products.js"></script>
+  <script>
+    let items = JSON.parse(JSON.stringify(PRODUCTS));
+
+    function render() {
+      const list = document.getElementById("productList");
+      list.innerHTML = items.map((p, idx) => `
+        <div class="card">
+          <img src="${p.image}" alt="" onerror="this.src='https://via.placeholder.com/72x88?text=No+Img'" />
+          <div class="fields">
+            <label>Product Name
+              <input type="text" value="${p.name.replace(/"/g, '&quot;')}" oninput="items[${idx}].name = this.value" />
+            </label>
+            <label>Price (₹)
+              <input type="number" value="${p.price}" oninput="items[${idx}].price = Number(this.value)" />
+            </label>
+            <label>Main Tab
+              <select onchange="items[${idx}].mainCategory = this.value">
+                ${["Men","Women","Child","Home"].map(m => `<option value="${m}" ${p.mainCategory===m?"selected":""}>${m === "Home" ? "Common Materials (Home)" : m}</option>`).join("")}
+              </select>
+            </label>
+            <label>Category
+              <select onchange="items[${idx}].category = this.value">
+                ${CATEGORIES.map(c => `<option value="${c.name}" ${p.category===c.name?"selected":""}>${c.name}</option>`).join("")}
+              </select>
+            </label>
+            <label style="grid-column: 1 / -1;">Image Path or URL (e.g. images/saree-red.jpg)
+              <input type="text" value="${p.image}" oninput="items[${idx}].image = this.value; this.closest('.card').querySelector('img').src = this.value;" />
+            </label>
+          </div>
+          <button class="btn-del" onclick="deleteProduct(${idx})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function addProduct() {
+      const maxId = items.reduce((m, i) => Math.max(m, i.id || 0), 0);
+      items.push({
+        id: maxId + 1,
+        name: "NEW PRODUCT NAME",
+        price: 999,
+        mainCategory: "Women",
+        category: "Sarees",
+        image: "images/your-photo.jpg",
+        colors: ["#111111"]
+      });
+      render();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function deleteProduct(idx) {
+      if (confirm(`Delete "${items[idx].name}"?`)) {
+        items.splice(idx, 1);
+        render();
+      }
+    }
+
+    function generateProductsJS() {
+      return `const STORE_CONFIG = ${JSON.stringify(STORE_CONFIG, null, 2)};\n\n` +
+             `const MAIN_CATEGORIES = ${JSON.stringify(MAIN_CATEGORIES, null, 2)};\n\n` +
+             `const CATEGORIES = ${JSON.stringify(CATEGORIES, null, 2)};\n\n` +
+             `const PRODUCTS = ${JSON.stringify(items, null, 2)};\n`;
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      setTimeout(() => el.textContent = "", 3000);
+    }
+
+    function downloadFile() {
+      const blob = new Blob([generateProductsJS()], { type: "text/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "products.js";
+      a.click();
+      showStatus("Downloaded products.js!");
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(generateProductsJS()).then(() => {
+        showStatus("Copied! Paste into products.js on GitHub.");
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
